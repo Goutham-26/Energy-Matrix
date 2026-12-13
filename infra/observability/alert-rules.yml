@@ -1,0 +1,26 @@
+groups:
+  - name: voltpulse-alerts
+    rules:
+      - alert: HighBffLatencyP95
+        expr: voltpulse_api_latency_p95_ms > 250
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "VoltPulse BFF p95 latency exceeded 250ms"
+
+      - alert: CacheHitRateDropped
+        expr: voltpulse_cache_hit_rate_pct < 50
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "VoltPulse BFF Redis/LRU cache hit ratio fell below 50%"
+
+      - alert: HttpErrorRateSpike
+        expr: increase(voltpulse_http_errors_total[5m]) > 10
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Spike in BFF HTTP errors detected"

@@ -1,0 +1,31 @@
+name: Automated Code Review & Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  code-quality-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Run static code quality & lint rules
+        run: npm run lint
+
+      - name: Run Core Backend, Event Bus & BFF integration tests
+        run: npm test
+
+      - name: Install Expo app dependencies & TypeScript strict check
+        working-directory: apps/voltpulse-app
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc --noEmit

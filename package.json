@@ -1,0 +1,23 @@
+{
+  "name": "energy-matrix-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Energy Matrix — Cross-Platform Smart Campus & Commercial Energy Monitoring Platform (MFE + BFF + Polyglot Persistence + Event Streaming & CDC)",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev-orchestrator.mjs",
+    "dev:backend": "node services/core-backend/src/index.mjs",
+    "dev:bff": "node services/bff/src/index.mjs",
+    "test": "node --test services/core-backend/test/*.test.mjs services/bff/test/*.test.mjs services/event-bus/test/*.test.mjs",
+    "lint": "node scripts/run-lint.mjs",
+    "security:scan": "node scripts/run-security-audit.mjs",
+    "pptx": "node scripts/generate-pptx.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

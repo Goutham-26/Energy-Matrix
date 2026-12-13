@@ -1,0 +1,23 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@voltpulse/shared-types": ["../../packages/shared-types/src/index"],
+      "@voltpulse/mfe-solar-meter": ["../../packages/mfe-solar-meter/src/index"],
+      "@voltpulse/mfe-peak-alerts": ["../../packages/mfe-peak-alerts/src/index"],
+      "@voltpulse/mfe-floor-checklist": ["../../packages/mfe-floor-checklist/src/index"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../../packages/mfe-solar-meter/src/**/*.ts",
+    "../../packages/mfe-solar-meter/src/**/*.tsx",
+    "../../packages/mfe-peak-alerts/src/**/*.ts",
+    "../../packages/mfe-peak-alerts/src/**/*.tsx",
+    "../../packages/mfe-floor-checklist/src/**/*.ts",
+    "../../packages/mfe-floor-checklist/src/**/*.tsx"
+  ]
+}

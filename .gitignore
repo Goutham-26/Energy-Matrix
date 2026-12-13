@@ -1,0 +1,15 @@
+node_modules/
+tools/pptx/node_modules/
+.expo/
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.jsonl
+data/**/*.jsonl
+.env
+.env.local

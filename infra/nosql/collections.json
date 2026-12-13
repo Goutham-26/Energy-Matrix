@@ -1,0 +1,40 @@
+{
+  "database": "voltpulse_nosql",
+  "engineTargets": ["couchbase", "mongodb", "embedded-document-store"],
+  "collections": {
+    "telemetry_readings": {
+      "description": "High-frequency smart meter & inverter documents (solar, battery, grid, per-floor loads)",
+      "ttlSeconds": 2592000,
+      "indexes": [
+        { "fields": ["buildingId", "timestamp"], "order": "desc" },
+        { "fields": ["isPeakWarning"] }
+      ],
+      "sampleDocument": {
+        "id": "tel_1731492000_01",
+        "buildingId": "bldg-travancore",
+        "timestamp": "2026-11-12T18:30:00.000Z",
+        "solarKw": 142.4,
+        "batteryKw": 38.0,
+        "batterySocPct": 74.5,
+        "gridKw": 218.6,
+        "totalLoadKw": 399.0,
+        "penaltyThresholdKw": 420.0,
+        "isPeakWarning": true,
+        "floorLoads": []
+      }
+    },
+    "cdc_event_log": {
+      "description": "Immutable Change Data Capture (CDC) audit and replay stream from SQL outbox & telemetry triggers",
+      "indexes": [
+        { "fields": ["topic", "publishedAt"] },
+        { "fields": ["aggregateId"] }
+      ]
+    },
+    "observability_events": {
+      "description": "Structured operational alerts, latency anomalies, and service heartbeat documents",
+      "indexes": [
+        { "fields": ["service", "severity", "timestamp"] }
+      ]
+    }
+  }
+}
